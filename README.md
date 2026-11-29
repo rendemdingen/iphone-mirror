@@ -87,6 +87,9 @@ Logs: `~/Library/Logs/iPhoneMirror.log` and `~/Library/Logs/iPhoneMirror-uxplay.
 
 ## Credits and licenses
 
+This project (the app, scripts and docs in this repository) is under the [MIT License](LICENSE).
+The `patches/` file changes WebDriverAgent and falls under WebDriverAgent's BSD-3-Clause license.
+
 - WebDriverAgent by Appium (originally Facebook), BSD-3-Clause.
 - UxPlay by F. Duncanh and contributors, GPL-3.0.
 
