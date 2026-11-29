@@ -6,6 +6,7 @@ and your mouse, trackpad and keyboard control the phone.
 - **Smooth video** (about 55–60 fps) through AirPlay screen mirroring.
 - **Control**: click = tap, click and hold = long press, drag = swipe (as fast as you drag),
   two-finger scroll = swipe (one scroll = next TikTok/Reel), typing goes into the focused text field.
+- **Portrait and landscape**: turn the phone on its side and the window turns with it.
 - **Wi-Fi**: no cable needed after the first setup.
 - **No region lock**: it doesn't use Apple's own "iPhone Mirroring" feature (which isn't
   available everywhere, for example in the EU), so it works anywhere in the world.
@@ -24,7 +25,7 @@ This is a hobby project, not a finished product. Know what you're getting:
 - **The iPhone's battery drains faster.** The phone is constantly encoding video for AirPlay
   and running a test-automation helper (WebDriverAgent) in the background.
 - **The iPhone can get warmer than normal**, for the same reasons, especially during long
-  sessions or with heavy apps like TikTok.
+  sessions.
 - **It isn't perfect and can still crash sometimes.** WebDriverAgent can stop and need a
   restart, a touch can occasionally get lost, and very heavy apps can still freeze or be
   closed by iOS. Reopening the app usually fixes it.
@@ -36,7 +37,6 @@ This is a hobby project, not a finished product. Know what you're getting:
   to be reachable from Xcode then (plugging it in always works).
 - **Some screens can't be controlled**: the Lock Screen and Control Center are limited by
   Apple's automation framework. Unlock the phone first.
-- **Landscape (phone on its side) is experimental and untested.**
 - **Needs a big install**: full Xcode (several GB) and GStreamer (about 1 GB).
 - **Same Wi-Fi only**: the Mac and iPhone have to be on the same network.
 
