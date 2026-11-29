@@ -1,0 +1,25 @@
+diff --git a/packages/webdriveragent/WebDriverAgentLib/Utilities/FBGestureCoordinateContext.m b/packages/webdriveragent/WebDriverAgentLib/Utilities/FBGestureCoordinateContext.m
+index 83468f9..2c5488f 100644
+--- a/packages/webdriveragent/WebDriverAgentLib/Utilities/FBGestureCoordinateContext.m
++++ b/packages/webdriveragent/WebDriverAgentLib/Utilities/FBGestureCoordinateContext.m
+@@ -16,6 +16,7 @@
+ #import "XCUIElement.h"
+ #import "XCUIElement+FBWebDriverAttributes.h"
+ #import "XCUIScreen.h"
++#import "XCUIDevice+FBHinge.h"
+ @interface FBWindowCoordinateAnchor : NSObject
+ @property (nonatomic) XCUIElement *window;
+ @property (nonatomic) CGRect frame;
+@@ -46,7 +47,11 @@
+   if (nil == hasMultipleScreens) {
+     return nil;
+   }
+-  return [[self alloc] initWithScreen:screen usesWindowCoordinates:hasMultipleScreens.boolValue];
++  // iphone-mirror patch: AirPlay screen mirroring also adds a "screen". Window-anchored
++  // coordinates are only needed on foldable (hinged) devices; elsewhere they broke every touch
++  // while mirroring ("No non-empty application window on display 1...").
++  BOOL usesWindows = hasMultipleScreens.boolValue && XCUIDevice.sharedDevice.fb_supportsHingeAngleReading;
++  return [[self alloc] initWithScreen:screen usesWindowCoordinates:usesWindows];
+ }
+ 
+ - (instancetype)initWithScreen:(XCUIScreen *)screen usesWindowCoordinates:(BOOL)usesWindowCoordinates

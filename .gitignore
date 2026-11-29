@@ -1,0 +1,13 @@
+# Personal settings (Apple team, iPhone ID, bundle IDs): stays on your Mac
+config.local.sh
+
+# Downloaded / built by install.sh
+wda-src/
+wda-build/
+uxplay-src/
+uxplay-build/
+.build/
+*.app
+
+.DS_Store
+.swiftpm/
